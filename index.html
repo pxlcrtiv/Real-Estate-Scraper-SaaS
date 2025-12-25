@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Scraper SaaS - Market Reports Made Easy</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Scrape property listings and prices from websites like Zillow. Get detailed CSV and PDF market reports delivered to your email. Starting at $15.">
+    <meta name="keywords" content="real estate scraper, property listings, market reports, zillow scraper, real estate data">
+    <meta name="author" content="Real Estate Scraper SaaS">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Real Estate Scraper SaaS - Market Reports Made Easy">
+    <meta property="og:description" content="Scrape property listings and prices from websites like Zillow. Get detailed CSV and PDF market reports delivered to your email. Starting at $15.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-domain.com">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0 40px;
+            margin-bottom: 30px;
+        }
+        
+        .hero-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .hero-section p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 15px 20px;
+        }
+        
+        .card-body {
+            padding: 20px !important;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            padding: 12px 16px;
+            font-size: 1rem;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .price-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #28a745;
+            margin: 15px 0;
+        }
+        
+        /* Larger touch targets for mobile */
+        #paystack-button,
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            min-height: 48px;
+            min-width: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            min-height: 36px;
+        }
+        
+        #paystack-button:hover,
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .features-section {
+            margin: 40px 0;
+        }
+        
+        /* Responsive adjustments */
+        @media (min-width: 768px) {
+            .hero-section {
+                padding: 100px 0;
+                margin-bottom: 50px;
+            }
+            
+            .hero-section h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.25rem;
+            }
+            
+            .card-body {
+                padding: 50px !important;
+            }
+            
+            .price-display {
+                font-size: 2rem;
+            }
+            
+            .features-section {
+                margin: 80px 0;
+            }
+        }
+        
+        /* Ensure proper spacing on mobile */
+        .mb-3 {
+            margin-bottom: 1.5rem !important;
+        }
+        
+        /* Optimize inputs for mobile */
+        input[type="url"],
+        input[type="text"],
+        input[type="email"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        /* Improve accessibility for mobile */
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+            border-color: #667eea;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        .form-control.is-valid {
+            border-color: #28a745;
+        }
+        
+        .auto-save-indicator {
+            display: none;
+            font-size: 0.875rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+        
+        .form-check {
+            margin-bottom: 1rem;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 50px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Firebase Analytics -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-analytics.js"></script>
+    
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1>Real Estate Market Reports Made Easy</h1>
+            <p>Scrape property listings and prices from websites like Zillow. Get detailed CSV and PDF reports delivered directly to your email.</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Scraper Form Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="text-center mb-0">Get Your Market Report</h2>
+                    </div>
+                    <div class="card-body p-5">
+                        <!-- Success Message -->
+                        <div class="success-message" id="success-message">
+                            <strong>Success!</strong> Your payment was processed. We'll email you the report shortly.
+                            <a href="#" id="download-link" class="d-block mt-2">Click here to download (expires in 24 hours)</a>
+                        </div>
+                        
+                        <!-- Job Status Section -->
+                        <div class="job-status-section" id="job-status-section" style="display: none;">
+                            <h3>Job Status</h3>
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="card-title mb-0">Status</h5>
+                                        <span id="job-status" class="badge bg-info">Pending</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6 class="card-subtitle mb-2 text-muted">Progress</h6>
+                                        <div class="progress">
+                                            <div id="job-progress" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <small id="job-progress-text" class="text-muted d-block mt-1">Initializing...</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6 class="card-subtitle mb-2 text-muted">Job ID</h6>
+                                        <code id="job-id"></code>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6 class="card-subtitle mb-2 text-muted">Details</h6>
+                                        <p id="job-details"></p>
+                                    </div>
+                                    <button id="check-status-btn" class="btn btn-sm btn-primary">Check Status</button>
+                                    <button id="cancel-status-btn" class="btn btn-sm btn-secondary">Hide</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Scraper Form -->
+                        <form id="scraper-form">
+                            <div class="mb-3">
+                                <label for="scrape-url" class="form-label">Website URL to Scrape</label>
+                                <input type="url" class="form-control" id="scrape-url" name="scrape_url" placeholder="https://www.zillow.com/homes/..." required>
+                                <small class="form-text text-muted">Supported sites: Zillow, Realtor.com, Redfin</small>
+                                <div class="error-message" id="scrape-url-error"></div>
+                                <div class="auto-save-indicator" id="scrape-url-save">✓ Saved</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="city-filter" class="form-label">City Filter</label>
+                                <input type="text" class="form-control" id="city-filter" name="city_filter" placeholder="e.g., New York, Los Angeles" required minlength="2">
+                                <div class="error-message" id="city-filter-error"></div>
+                                <div class="auto-save-indicator" id="city-filter-save">✓ Saved</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="user-email" class="form-label">Your Email Address</label>
+                                <input type="email" class="form-control" id="user-email" name="user_email" placeholder="your@email.com" required>
+                                <div class="error-message" id="user-email-error"></div>
+                                <div class="auto-save-indicator" id="user-email-save">✓ Saved</div>
+                            </div>
+                            
+                            <!-- Price Display -->
+                            <div class="text-center price-display">
+                                Total: $<span id="total-price">15</span>
+                            </div>
+                            
+                            <!-- Paystack Button -->
+                            <div class="text-center">
+                                <button type="button" id="paystack-button" class="btn btn-primary btn-lg">
+                                    Pay Now with Paystack
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2 class="text-center mb-5">Why Choose Our Service?</h2>
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <div class="feature-icon">📊</div>
+                    <h3>Detailed Reports</h3>
+                    <p>Comprehensive CSV and PDF reports with property listings, prices, and market trends.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Payments</h3>
+                    <p>Paystack-powered payments ensure your financial information is safe and secure.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Reports are generated and delivered to your email within minutes of payment confirmation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 Real Estate Scraper SaaS. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Paystack JS SDK -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize Firebase (replace with your config)
+        const firebaseConfig = {
+            apiKey: "your_firebase_api_key",
+            authDomain: "your_project_id.firebaseapp.com",
+            projectId: "your_project_id",
+            storageBucket: "your_project_id.appspot.com",
+            messagingSenderId: "your_messaging_sender_id",
+            appId: "your_app_id",
+            measurementId: "your_measurement_id"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const analytics = firebase.analytics();
+        
+        // Backend URL (replace with your actual backend URL)
+        const BACKEND_URL = 'https://your-backend-url.com';
+        
+        // Paystack Public Key (replace with your actual key)
+        const PAYSTACK_PUBLIC_KEY = 'pk_test_your_paystack_public_key';
+        
+        // Form Elements
+        const form = document.getElementById('scraper-form');
+        const paystackButton = document.getElementById('paystack-button');
+        const successMessage = document.getElementById('success-message');
+        const downloadLink = document.getElementById('download-link');
+        
+        // Form Validation and Auto-Save
+        const formFields = {
+            'scrape_url': {
+                element: document.getElementById('scrape-url'),
+                errorElement: document.getElementById('scrape-url-error'),
+                saveIndicator: document.getElementById('scrape-url-save'),
+                validate: (value) => {
+                    if (!value) return 'URL is required';
+                    try {
+                        new URL(value);
+                        return '';
+                    } catch {
+                        return 'Please enter a valid URL';
+                    }
+                }
+            },
+            'city_filter': {
+                element: document.getElementById('city-filter'),
+                errorElement: document.getElementById('city-filter-error'),
+                saveIndicator: document.getElementById('city-filter-save'),
+                validate: (value) => {
+                    if (!value) return 'City is required';
+                    if (value.length < 2) return 'City name must be at least 2 characters';
+                    return '';
+                }
+            },
+            'user_email': {
+                element: document.getElementById('user-email'),
+                errorElement: document.getElementById('user-email-error'),
+                saveIndicator: document.getElementById('user-email-save'),
+                validate: (value) => {
+                    if (!value) return 'Email is required';
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) return 'Please enter a valid email address';
+                    return '';
+                }
+            }
+        };
+
+        // Load saved form data from localStorage
+        function loadSavedFormData() {
+            const savedData = localStorage.getItem('scraperFormData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                Object.keys(data).forEach(fieldName => {
+                    if (formFields[fieldName]) {
+                        formFields[fieldName].element.value = data[fieldName];
+                        validateField(fieldName);
+                    }
+                });
+            }
+        }
+
+        // Save form data to localStorage
+        function saveFormData() {
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            localStorage.setItem('scraperFormData', JSON.stringify(data));
+        }
+
+        // Validate a specific field
+        function validateField(fieldName) {
+            const field = formFields[fieldName];
+            const value = field.element.value;
+            const error = field.validate(value);
+            
+            if (error) {
+                field.element.classList.remove('is-valid');
+                field.element.classList.add('is-invalid');
+                field.errorElement.textContent = error;
+                field.errorElement.style.display = 'block';
+            } else {
+                field.element.classList.remove('is-invalid');
+                field.element.classList.add('is-valid');
+                field.errorElement.style.display = 'none';
+            }
+        }
+
+        // Validate all fields
+        function validateAllFields() {
+            let isValid = true;
+            Object.keys(formFields).forEach(fieldName => {
+                validateField(fieldName);
+                if (formFields[fieldName].element.classList.contains('is-invalid')) {
+                    isValid = false;
+                }
+            });
+            return isValid;
+        }
+
+        // Show auto-save indicator
+        function showSaveIndicator(fieldName) {
+            const field = formFields[fieldName];
+            field.saveIndicator.style.display = 'block';
+            setTimeout(() => {
+                field.saveIndicator.style.display = 'none';
+            }, 1000);
+        }
+
+        // Add event listeners for real-time validation and auto-save
+        Object.keys(formFields).forEach(fieldName => {
+            const field = formFields[fieldName];
+            field.element.addEventListener('input', () => {
+                validateField(fieldName);
+                saveFormData();
+                showSaveIndicator(fieldName);
+            });
+        });
+
+        // Handle Paystack Button Click
+        paystackButton.addEventListener('click', async () => {
+            // Validate Form
+            if (!validateAllFields()) {
+                // Scroll to first error
+                const firstInvalidField = document.querySelector('.is-invalid');
+                if (firstInvalidField) {
+                    firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+            
+            //</think_never_used_51bce0c785ca2f68081bfa7d91973934> Loading state
+            paystackButton.disabled = true;
+            paystackButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+            
+            // Get Form Data
+            const formData = new FormData(form);
+            const data = {
+                scrape_url: formData.get('scrape_url'),
+                city_filter: formData.get('city_filter'),
+                user_email: formData.get('user_email'),
+                amount: 1500 // $15 in kobo (Paystack uses kobo for Nigerian Naira, but for USD, use cents)
+            };
+            
+            try {
+                // Initialize Payment
+                const response = await fetch(`${BACKEND_URL}/initialize_payment`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Open Paystack Modal
+                    const handler = PaystackPop.setup({
+                        key: PAYSTACK_PUBLIC_KEY,
+                        email: data.user_email,
+                        amount: data.amount,
+                        currency: 'USD',
+                        ref: result.reference,
+                        callback: function(response) {
+                            // Verify Payment
+                            verifyPayment(response.reference);
+                        },
+                        onClose: function() {
+                            // Reset button state
+                            paystackButton.disabled = false;
+                            paystackButton.innerHTML = 'Pay Now with Paystack';
+                            alert('Payment was not completed. Please try again.');
+                        }
+                    });
+                    
+                    handler.openIframe();
+                } else {
+                    // Reset button state
+                    paystackButton.disabled = false;
+                    paystackButton.innerHTML = 'Pay Now with Paystack';
+                    alert('Failed to initialize payment. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                // Reset button state
+                paystackButton.disabled = false;
+                paystackButton.innerHTML = 'Pay Now with Paystack';
+                alert('An error occurred. Please try again later.');
+            }
+        });
+        
+        // Verify Payment
+        async function verifyPayment(reference) {
+            try {
+                const response = await fetch(`${BACKEND_URL}/verify_payment?reference=${reference}`, {
+                    method: 'GET'
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Show Success Message
+                    successMessage.style.display = 'block';
+                    
+                    // If job ID is returned, show job status
+                    if (result.job_id) {
+                        showJobStatus(result.job_id);
+                    }
+                    
+                    // Reset form and local storage
+                    form.reset();
+                    localStorage.removeItem('scraperFormData');
+                    
+                    // Reset form validation classes
+                    Object.values(formFields).forEach(field => {
+                        field.element.classList.remove('is-valid', 'is-invalid');
+                    });
+                    
+                    // If download link is available
+                    if (result.download_url) {
+                        downloadLink.href = result.download_url;
+                        downloadLink.style.display = 'block';
+                    }
+                    
+                    // Track Event with Firebase Analytics
+                    analytics.logEvent('payment_success', {
+                        reference: reference,
+                        amount: 15
+                    });
+                    
+                    // Reset button state
+                    paystackButton.disabled = false;
+                    paystackButton.innerHTML = 'Pay Now with Paystack';
+                } else {
+                    // Reset button state
+                    paystackButton.disabled = false;
+                    paystackButton.innerHTML = 'Pay Now with Paystack';
+                    alert('Payment verification failed. Please contact support.');
+                }
+            } catch (error) {
+                console.error('Error verifying payment:', error);
+                // Reset button state
+                paystackButton.disabled = false;
+                paystackButton.innerHTML = 'Pay Now with Paystack';
+                alert('An error occurred while verifying payment. Please contact support.');
+            }
+        }
+        
+        // Job Status Tracking
+        const jobStatusSection = document.getElementById('job-status-section');
+        const jobStatus = document.getElementById('job-status');
+        const jobProgress = document.getElementById('job-progress');
+        const jobProgressText = document.getElementById('job-progress-text');
+        const jobId = document.getElementById('job-id');
+        const jobDetails = document.getElementById('job-details');
+        const checkStatusBtn = document.getElementById('check-status-btn');
+        const cancelStatusBtn = document.getElementById('cancel-status-btn');
+        
+        let pollingInterval = null;
+        
+        // Get job status from backend
+        async function getJobStatus(jobId) {
+            try {
+                const response = await fetch(`${BACKEND_URL}/job-status/${jobId}`, {
+                    method: 'GET'
+                });
+                return await response.json();
+            } catch (error) {
+                console.error('Error getting job status:', error);
+                return null;
+            }
+        }
+        
+        // Update job status UI
+        function updateJobStatusUI(statusData) {
+            if (!statusData || !statusData.status || statusData.status !== 'success') {
+                jobStatus.textContent = 'Error';
+                jobStatus.className = 'badge bg-danger';
+                jobProgressText.textContent = 'Failed to get job status';
+                return;
+            }
+            
+            const jobData = statusData.job_data;
+            jobId.textContent = statusData.job_id;
+            
+            // Update status badge
+            const statusMap = {
+                'queued': { text: 'Queued', class: 'bg-info' },
+                'processing': { text: 'Processing', class: 'bg-warning' },
+                'completed': { text: 'Completed', class: 'bg-success' },
+                'failed': { text: 'Failed', class: 'bg-danger' }
+            };
+            
+            const statusInfo = statusMap[jobData.status] || { text: jobData.status, class: 'bg-secondary' };
+            jobStatus.textContent = statusInfo.text;
+            jobStatus.className = `badge ${statusInfo.class}`;
+            
+            // Update progress
+            const progressMap = {
+                'queued': { value: 10, text: 'Waiting in queue...' },
+                'processing': { value: 50, text: 'Scraping property listings...' },
+                'completed': { value: 100, text: 'Report generated successfully!' },
+                'failed': { value: 0, text: `Failed: ${jobData.error || 'Unknown error'}` }
+            };
+            
+            const progressInfo = progressMap[jobData.status] || { value: 0, text: 'Unknown status' };
+            jobProgress.style.width = `${progressInfo.value}%`;
+            jobProgress.setAttribute('aria-valuenow', progressInfo.value);
+            jobProgressText.textContent = progressInfo.text;
+            
+            // Update details
+            if (jobData.data) {
+                jobDetails.textContent = `Scraping: ${jobData.data.scrape_url} for ${jobData.data.city_filter}`;
+            }
+            
+            // If completed, provide download link if available
+            if (jobData.status === 'completed' && jobData.report_id) {
+                // In a real implementation, you would fetch the report URLs
+                // For now, we'll just show a message
+                jobProgressText.innerHTML = 'Report generated successfully! Check your email for download links.';
+            }
+            
+            // Stop polling if job is completed or failed
+            if (jobData.status === 'completed' || jobData.status === 'failed') {
+                stopPolling();
+            }
+        }
+        
+        // Start polling for job status
+        function startPolling(jobId) {
+            // Stop any existing polling
+            stopPolling();
+            
+            // Update status immediately
+            getJobStatus(jobId).then(updateJobStatusUI);
+            
+            // Start polling every 5 seconds
+            pollingInterval = setInterval(() => {
+                getJobStatus(jobId).then(updateJobStatusUI);
+            }, 5000);
+        }
+        
+        // Stop polling
+        function stopPolling() {
+            if (pollingInterval) {
+                clearInterval(pollingInterval);
+                pollingInterval = null;
+            }
+        }
+        
+        // Show job status section
+        function showJobStatus(jobId) {
+            jobStatusSection.style.display = 'block';
+            startPolling(jobId);
+        }
+        
+        // Hide job status section
+        function hideJobStatus() {
+            jobStatusSection.style.display = 'none';
+            stopPolling();
+        }
+        
+        // Event listeners for job status buttons
+        checkStatusBtn.addEventListener('click', () => {
+            const currentJobId = jobId.textContent;
+            if (currentJobId) {
+                getJobStatus(currentJobId).then(updateJobStatusUI);
+            }
+        });
+        
+        cancelStatusBtn.addEventListener('click', hideJobStatus);
+        
+        // Update verifyPayment function to show job status
+        // (We'll modify the existing verifyPayment function below)
+        
+        // Load saved form data on page load
+        loadSavedFormData();
+    </script>
+</body>
+</html>
